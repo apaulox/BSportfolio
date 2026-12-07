@@ -50,6 +50,8 @@ Please click the under link for description
 
 [View the CupGraph project on GitHub](https://github.com/apaulox/cup-model/tree/final)
 
+[Read the final project report (PDF)](https://github.com/apaulox/3DCupGrasp/blob/final/reports/HyunwooChung-3DCupGrasp.pdf)
+
 ### 5. Other projects comprised from Undergraduate courses
 - Digital Signal Processing — EMG-Controlled Robot Car: Built a LabVIEW control system that converted muscle signals into commands for a two-motor robot. Amplified and filtered the EMG signals, then used activation thresholds and PWM to control direction and speed. The final track demonstration placed third in class.
 - Fundamentals of Mobility Technology and Industry Overview — UWB Localization: Worked in a four-person team to estimate position from UWB channel impulse response, time-of-arrival, and anchor data. Compared neural network approaches, including a few-shot experiment that reported 1.0978 m RMSE.
