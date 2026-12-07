@@ -20,7 +20,20 @@ This repository is a **research-oriented portfolio**, not a release of all exper
 Please click the under link for description
 [Project overview and limitations](projects/av-spatial-correspondence.md)
 
-### 2. Wafer Defect Classification in scarse data situations
+### 2. CupGraph — Four-View Cup Identification and Reach-Aware Handle Grasping
+
+**Research focus** · Identifying a requested cup from multiple RGB-D views and selecting a grasp point for a stable robot lift.
+
+- Associated observations of the same cup across four cameras using calibrated depth and RANSAC circle fitting.
+- Combined ConvNeXt-Tiny attribute predictions with conditional CLIP re-ranking when same-color cups competed.
+- Generated measured-depth grasp candidates with HandleNet and MobileSAM, then ranked them using the gripper’s estimated reached pose and nearby 3D geometry.
+
+Please click the under link for description
+[View the CupGraph project on GitHub](https://github.com/apaulox/cup-model/tree/final)
+
+[Read the final project report (PDF)](https://github.com/apaulox/3DCupGrasp/blob/final/reports/HyunwooChung-3DCupGrasp.pdf)
+
+### 3. Wafer Defect Classification in scarse data situations
 **Research focus:** Visual defect recognition under dataset/domain differences.
 
 - Trained and compared ResNet and EfficientNet image classifiers on five wafer image classes.
@@ -29,7 +42,7 @@ Please click the under link for description
 Please click the under link for description
 [Project overview](projects/wafer-defect-classification.md)
 
-### 3. Music Deepfake Detection
+### 4. Music Deepfake Detection
 **Research focus:** Detecting AI-generated or manipulated music and vocals.
 
 - Investigated speech and music detection components, including pretrained audio representations and source separation.
@@ -38,19 +51,7 @@ Please click the under link for description
 Please click the under link for description
 [Project overview](projects/music-deepfake-detection.md)
 
-### 4. CupGraph — Four-View Cup Identification and Reach-Aware Handle Grasping
 
-**Research focus** · Identifying a requested cup from multiple RGB-D views and selecting a grasp point for a stable robot lift.
-
-- Associated observations of the same cup across four cameras using calibrated depth and RANSAC circle fitting.
-- Combined ConvNeXt-Tiny attribute predictions with conditional CLIP re-ranking when same-color cups competed.
-- Generated measured-depth grasp candidates with HandleNet and MobileSAM, then ranked them using the gripper’s estimated reached pose and nearby 3D geometry.
-
-**Selected evidence** · CupGraph achieved **530/546 successful lifts (97.07%)** on a fixed simulation validation set, compared with **281/546** for the supplied single-view baseline and **347/546** for a four-view BEV baseline. The five gains over the preceding CupGraph configuration came from one physical layout.
-
-[View the CupGraph project on GitHub](https://github.com/apaulox/cup-model/tree/final)
-
-[Read the final project report (PDF)](https://github.com/apaulox/3DCupGrasp/blob/final/reports/HyunwooChung-3DCupGrasp.pdf)
 
 ### 5. Other projects comprised from Undergraduate courses
 - Digital Signal Processing — EMG-Controlled Robot Car: Built a LabVIEW control system that converted muscle signals into commands for a two-motor robot. Amplified and filtered the EMG signals, then used activation thresholds and PWM to control direction and speed. The final track demonstration placed third in class.
