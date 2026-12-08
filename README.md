@@ -2,7 +2,7 @@
 
 **Undergraduate Research | Audio, Speech, Computer Vision & Multimodal Learning**
 
-I am an undergraduate student in the Department of Electronic Engineering at Hanyang University, interested in learning representations from audio and visual signals. My current interests include **audio-visual correspondence**, **spatial audio**, **self-supervised representation learning**, and **contrastive learning along multimodal fields**.
+I am an undergraduate student in the Department of Electronic Engineering at Hanyang University, interested in learning representations from audio and visual cues. My current interests include **audio-visual correspondence**, **self-supervised representation learning**, and ** Trustworthy AI models **
 
 This repository is a **research-oriented portfolio**, not a release of all experimental code. It highlights research questions, methodology, evidence, and limitations I experienced. Some implementation repositories remain private while results and permissions are reviewed.
 
