@@ -67,6 +67,7 @@ Please click the under link for description
 ## Future Interests (fields I would like to study)
 - 4D Gaussian Splatting for representing and rendering dynamic 3D scenes over time
 - Causal Inference in Machine Learning & Time series cases
+- Diffusion generation
 
 ## Technical Background
 
