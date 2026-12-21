@@ -28,7 +28,10 @@ Please click the under link for description
 - Combined ConvNeXt-Tiny attribute predictions with conditional CLIP re-ranking when same-color cups competed.
 - Generated measured-depth grasp candidates with HandleNet and MobileSAM, then ranked them using the gripper’s estimated reached pose and nearby 3D geometry.
 
-Please click the under link for description
+**Level 3 demo · Pick up the black cup with a leaf pattern**
+
+![The single-view baseline lifts the wrong black cup on the left, while CupGraph lifts the leaf-patterned cup on the right.](media/cupgraph/black-leaf.gif)
+
 [View the CupGraph project on GitHub](https://github.com/apaulox/cup-model/tree/final)
 
 [Read the final project report (PDF)](https://github.com/apaulox/3DCupGrasp/blob/final/reports/HyunwooChung-3DCupGrasp.pdf)
