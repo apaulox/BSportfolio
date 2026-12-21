@@ -2,96 +2,98 @@
 
 **Undergraduate Research | Audio, Speech, Computer Vision & Multimodal Learning**
 
-I am an undergraduate student in the Department of Electronic Engineering at Hanyang University, interested in learning representations from audio and visual cues. My current interests include **3D geometry**, **self-supervised representation learning**, and **Trustworthy(security preserved) AI models**
+한양대학교 융합전자공학과에서 영상과 소리의 관계를 모델이 어떻게 학습하는지 연구하고 있습니다. 현재는 **3차원 기하학**, **자기지도 표현 학습**, **보안과 신뢰성을 고려한 AI 모델**에 관심이 있습니다.
 
-This repository is a **research-oriented portfolio**, not a release of all experimental code. It highlights research questions, methodology, evidence, and limitations I experienced. Some implementation repositories remain private while results and permissions are reviewed.
+학부 연구와 수업 프로젝트에서 다룬 질문, 실험 방법, 결과와 한계를 정리했습니다. 일부 구현 코드는 실험 결과와 공개 권한을 검토하는 동안 비공개로 유지하고 있습니다.
 
 ## Selected Projects
 
 ### 1. Binaural Audio Generation via Audio Visual Multi head Aggregation
 
-[![Harp at three time points](media/av-spatial/harp-three-crops.png)](media/av-spatial/harp-three-crops.png)
+[![세 시점에서 비교한 하프 연주의 의미·공간 히트맵](media/av-spatial/harp-three-crops.png)](media/av-spatial/harp-three-crops.png)
 
-[![Harp, guitar and cello heatmaps](media/av-spatial/instrument-examples.png)](media/av-spatial/instrument-examples.png)
+[![하프·기타·첼로 연주의 의미·공간 히트맵](media/av-spatial/instrument-examples.png)](media/av-spatial/instrument-examples.png)
 
-[![Channel swaps and horizontal flips](media/av-spatial/channel-swap.png)](media/av-spatial/channel-swap.png)
+[![오디오 좌우 채널 교환과 영상 좌우 반전에 따른 반응 변화](media/av-spatial/channel-swap.png)](media/av-spatial/channel-swap.png)
 
-**Research focus:** Visually guided mono-to-binaural audio generation with separate complementary semantic/spatial representations.
+**연구 목표** · 영상에서 무엇이 소리를 내는지와 어디에서 소리가 나는지를 구분해 학습하고, 영상과 모노 음원으로 양쪽 귀에 들리는 소리를 복원했습니다.
 
-- Investigated separate semantic (image–mono audio) and spatial (image–binaural cues) correspondence objectives.
-- Explored frozen DINOv2/DINOv3 visual backbones, dense contrastive similarities, multi-head architectures, and visually conditioned reconstruction.
-- Compared similarity aggregation, backbone choice, decoder conditioning, and seen versus category-unseen evaluations.
-- Studied what the learned heads encode using retrieval tasks and visual/audio interventions.
+- 의미 헤드는 영상 패치와 모노 음원을, 공간 헤드는 영상 패치와 바이노럴 음원의 방향 단서를 연결하도록 대조 학습했습니다.
+- 가중치를 고정한 DINOv2와 DINOv3를 사용해 영상 특징을 추출하고, 패치별 유사도를 결합하는 방식과 디코더에 영상 특징을 전달하는 방식을 비교했습니다.
+- 악기와 영상 검색 실험, 오디오 좌우 채널 교환, 영상 좌우 반전을 통해 각 헤드가 어떤 정보에 반응하는지 분석했습니다.
 
-**Selected evidence:** In one recorded seen-category ablation, a multi-head product-then-pool configuration yielded **0.8173 STFT distance** and **0.1284 envelope distance**. These metrics are specific to that evaluation setup; a separate category-unseen test showed a substantial generalization gap.
+**주요 결과** · 학습에 등장한 악기 종류로 평가했을 때, 특징을 먼저 곱한 뒤 풀링한 멀티헤드 구성이 **STFT 거리 0.8173**, **포락선 거리 0.1284**를 기록했습니다. 학습에서 보지 못한 악기 종류로 평가했을 때는 복원 성능이 크게 떨어졌습니다.
 
-**BinMHA demo** · [Listen with headphones](https://youtu.be/ElzLqGOiBNk) · [Original MP4](media/av-spatial/binmha-demo.mp4)
+**BinMHA 데모** · [헤드폰으로 듣기](https://youtu.be/ElzLqGOiBNk) · [원본 영상(MP4)](media/av-spatial/binmha-demo.mp4)
 
-[![Performance with synchronized left and right ear spectrograms](media/av-spatial/binmha-demo.gif)](https://youtu.be/ElzLqGOiBNk)
+[![연주 영상과 좌우 귀의 소리를 각각 보여 주는 스펙트로그램](media/av-spatial/binmha-demo.gif)](https://youtu.be/ElzLqGOiBNk)
 
-[Project overview and limitations](projects/av-spatial-correspondence.md)
+[연구 방법과 결과 및 한계](projects/av-spatial-correspondence.md)
 
 ### 2. CupGraph — Four-View Cup Identification and Reach-Aware Handle Grasping
 
-**Research focus** · Identifying a requested cup from multiple RGB-D views and selecting a grasp point for a stable robot lift.
+**연구 목표** · 네 대의 RGB-D 카메라로 사용자가 지정한 컵을 찾고, 로봇이 안정적으로 들어 올릴 수 있는 손잡이 지점을 선택했습니다.
 
-- Associated observations of the same cup across four cameras using calibrated depth and RANSAC circle fitting.
-- Combined ConvNeXt-Tiny attribute predictions with conditional CLIP re-ranking when same-color cups competed.
-- Generated measured-depth grasp candidates with HandleNet and MobileSAM, then ranked them using the gripper’s estimated reached pose and nearby 3D geometry.
+- 카메라별로 보정한 깊이 정보와 RANSAC 원 피팅을 이용해 서로 다른 시점에 보이는 동일한 컵을 연결했습니다.
+- ConvNeXt-Tiny로 컵의 속성을 예측하고, 색이 같은 후보가 여러 개일 때는 CLIP으로 후보 순위를 다시 매겼습니다.
+- HandleNet과 MobileSAM으로 손잡이를 찾고 실측 깊이로 파지 후보점을 구했습니다. 그리퍼가 실제로 도달할 것으로 예상되는 자세와 주변 3차원 구조를 고려해 후보점의 순위를 정했습니다.
 
-**Level 3 demo · Pick up the black cup with a leaf pattern**
+**레벨 3 데모 · 나뭇잎 무늬가 있는 검은색 컵 집기**
 
-![The single-view baseline lifts the wrong black cup on the left, while CupGraph lifts the leaf-patterned cup on the right.](media/cupgraph/black-leaf.gif)
+![왼쪽의 단일 시점 모델은 다른 검은색 컵을, 오른쪽의 CupGraph는 나뭇잎 무늬가 있는 컵을 들어 올립니다.](media/cupgraph/black-leaf.gif)
 
-[View the CupGraph project on GitHub](https://github.com/apaulox/cup-model/tree/final)
+[GitHub에서 CupGraph 코드 보기](https://github.com/apaulox/cup-model/tree/final)
 
-[Read the final project report (PDF)](https://github.com/apaulox/3DCupGrasp/blob/final/reports/HyunwooChung-3DCupGrasp.pdf)
+[최종 보고서 읽기(PDF)](https://github.com/apaulox/3DCupGrasp/blob/final/reports/HyunwooChung-3DCupGrasp.pdf)
 
 ### 3. Wafer Defect Classification in scarse data situations
-**Research focus:** Visual defect recognition under dataset/domain differences.
 
-- Trained and compared ResNet and EfficientNet image classifiers on five wafer image classes.
-- Studied the value of adding source-domain training data while evaluating on a target-domain validation set.
-- Explored augmentation and model-capacity tradeoffs.
-Please click the under link for description
-[Project overview](projects/wafer-defect-classification.md)
+**연구 목표** · 학습 데이터가 부족할 때 다른 환경에서 수집한 웨이퍼 이미지가 결함 분류에 얼마나 도움이 되는지 조사했습니다.
+
+- 웨이퍼 이미지를 다섯 범주로 분류하도록 ResNet과 EfficientNet을 학습하고 성능을 비교했습니다.
+- 다른 환경의 데이터를 학습에 추가한 뒤 목표 환경의 검증 데이터로 성능 변화를 측정했습니다.
+- 데이터 증강 방식과 모델 크기가 분류 성능에 미치는 영향을 분석했습니다.
+
+[프로젝트 소개](projects/wafer-defect-classification.md)
 
 ### 4. Music Deepfake Detection
-**Research focus:** Detecting AI-generated or manipulated music and vocals.
 
-- Investigated speech and music detection components, including pretrained audio representations and source separation.
-- Experimented with EAT/XLS-R-based pipelines and HTDemucs-based input processing, fusion, and inference packaging.
-- Emphasized reproducible evaluation, controlled comparisons, and deployment constraints.
-Please click the under link for description
-[Project overview](projects/music-deepfake-detection.md)
+**연구 목표** · AI로 생성하거나 변조한 음악과 보컬을 탐지하는 방법을 연구했습니다.
 
+- HTDemucs로 음원을 분리하고, 사전 학습된 EAT와 XLS-R을 활용해 음악과 음성의 특징을 추출했습니다.
+- 입력 전처리 방식과 모델 출력을 결합하는 방법을 비교했습니다.
+- 같은 조건에서 실험을 재현할 수 있도록 평가 절차를 정리하고, 실행 환경의 제약을 고려해 추론 코드를 구성했습니다.
 
-
+[프로젝트 소개](projects/music-deepfake-detection.md)
 
 ### 5. Other projects comprised from Undergraduate courses
-- Digital Signal Processing — EMG-Controlled Robot Car: Built a LabVIEW control system that converted muscle signals into commands for a two-motor robot. Amplified and filtered the EMG signals, then used activation thresholds and PWM to control direction and speed. The final track demonstration placed third in class.
-- Fundamentals of Mobility Technology and Industry Overview — UWB Localization: Worked in a four-person team to estimate position from UWB channel impulse response, time-of-arrival, and anchor data. Compared neural network approaches, including a few-shot experiment that reported 1.0978 m RMSE.
-- Linear Algebra — Face Recognition with Eigenfaces: Applied the eigenfaces method to represent facial images in a lower-dimensional space for face recognition.
-- Computer Architecture — Pipelined MIPS and Hazard Detection: Implemented a five-stage MIPS processor in Verilog. Designed hazard logic for load-use stalls and branch/jump flushes, added forwarding paths, and adjusted register-file timing to keep instructions moving correctly through the pipeline.
+
+- **디지털 신호처리 · 근전도 기반 로봇 자동차** — 근전도 신호를 증폭하고 필터링한 뒤, LabVIEW에서 임계값과 PWM을 이용해 두 모터의 방향과 속도를 제어했습니다. 최종 트랙 주행 시연에서 수강생 중 3위를 기록했습니다.
+- **모빌리티 기술 및 산업 개론 · UWB 위치 추정** — 4인 팀으로 채널 임펄스 응답, 신호 도착 시간, 앵커 정보를 이용해 위치를 추정했습니다. 여러 신경망을 비교했으며, 소수의 예시만 사용한 실험에서 RMSE 1.0978m를 기록했습니다.
+- **선형대수학 · Eigenfaces 얼굴 인식** — 주성분 분석으로 얼굴 이미지를 저차원 공간에 표현하고 얼굴 인식에 활용했습니다.
+- **컴퓨터구조 · 파이프라인 MIPS와 해저드 검출** — Verilog로 5단계 MIPS 프로세서를 구현했습니다. 데이터 의존성과 분기·점프를 처리하기 위해 스톨, 플러시, 포워딩 로직을 설계하고 레지스터 파일의 읽기·쓰기 타이밍을 조정했습니다.
+
 ## Research Interests
 
-- Audio-visual and cross-modal representation learning
-- Speech/audio signal processing and spatial audio
-- Self-supervised and contrastive learning
-  
+- 영상과 소리의 대응 관계 및 서로 다른 유형의 데이터 간 표현 학습
+- 음성·오디오 신호처리와 공간 음향
+- 자기지도 학습과 대조 학습
+
 ## Future Interests (fields I would like to study)
-- 4D Gaussian Splatting for representing and rendering dynamic 3D scenes over time
-- Causal Inference in Machine Learning & Time series cases
-- Diffusion generation
+
+- 4D Gaussian Splatting을 활용한 동적 3차원 장면의 표현과 렌더링
+- 머신러닝과 시계열 분석에서의 인과추론
+- 확산 모델을 활용한 데이터 생성
 
 ## Technical Background
 
-**Languages & tools:** Python, PyTorch, Linux/WSL
-**Foundational Coursework** Random process, Information theory, Linear Algebra, Introduction to Artificial intelligence
+- **프로그래밍 언어 및 도구** · Python, PyTorch, Linux/WSL
+- **기초 전공 과목** · 확률과정, 정보이론, 선형대수학, 인공지능개론
 
 ## Code, Provenance & Reproducibility
 
-- This public portfolio contains summaries rather than private datasets, model weights, or confidential training artifacts.
-- Research built on prior work is described as such, and original implementations should be credited to their respective authors.
+이 포트폴리오에는 공개 가능한 연구 결과와 실험 내용을 정리했습니다. 비공개 데이터셋, 모델 가중치, 내부 학습 자료는 포함하지 않았습니다. 선행 연구를 활용한 경우 해당 연구와 원본 구현의 출처를 각 프로젝트에 표기했습니다.
+
 ---
-*This portfolio is maintained for academic research introductions and graduate laboratory applications.*
+
+*학부 연구 소개와 대학원 연구실 지원을 위해 작성한 포트폴리오입니다.*
