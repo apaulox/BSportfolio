@@ -44,7 +44,7 @@ This portfolio presents the questions I explored in my undergraduate research an
 
 [GitHub에서 CupGraph 코드 보기](https://github.com/apaulox/cup-model/tree/final)
 
-[최종 보고서 읽기(PDF)](https://github.com/apaulox/3DCupGrasp/blob/final/reports/HyunwooChung-3DCupGrasp.pdf)
+[Full Paper report PDF)](https://github.com/apaulox/3DCupGrasp/blob/final/reports/HyunwooChung-3DCupGrasp.pdf)
 
 ### 3. Wafer Defect Classification in scarse data situations
 
