@@ -94,6 +94,3 @@ This portfolio presents the questions I explored in my undergraduate research an
 
 This portfolio summarizes experiments and findings that I can share publicly. It excludes private datasets, model weights, and internal training materials. Where a project builds on prior work, I cite the relevant research and credit the original implementations.
 
----
-
-*학부 연구 소개와 대학원 연구실 지원을 위해 작성한 포트폴리오입니다.*
