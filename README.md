@@ -2,9 +2,9 @@
 
 **Undergraduate Research | Audio, Speech, Computer Vision & Multimodal Learning**
 
-한양대학교 융합전자공학과에서 영상과 소리의 관계를 모델이 어떻게 학습하는지 연구하고 있습니다. 현재는 **3차원 기하학**, **자기지도 표현 학습**, **보안과 신뢰성을 고려한 AI 모델**에 관심이 있습니다.
+I’m an undergraduate in the Department of Electronic Engineering at Hanyang University, where I study how models learn to connect sounds with what they see in a video. My current interests include **3D geometry**, **self-supervised representation learning**, and **secure and trustworthy AI**.
 
-학부 연구와 수업 프로젝트에서 다룬 질문, 실험 방법, 결과와 한계를 정리했습니다. 일부 구현 코드는 실험 결과와 공개 권한을 검토하는 동안 비공개로 유지하고 있습니다.
+This portfolio presents the questions I explored in my undergraduate research and coursework, the methods I used, and the results and limitations of each project. Some code remains private while I review the results and confirm permission to share it.
 
 ## Selected Projects
 
@@ -75,24 +75,24 @@
 
 ## Research Interests
 
-- 영상과 소리의 대응 관계 및 서로 다른 유형의 데이터 간 표현 학습
-- 음성·오디오 신호처리와 공간 음향
-- 자기지도 학습과 대조 학습
+- Audio-visual correspondence and cross-modal representation learning
+- Signal processing for speech and audio, including spatial audio
+- Self-supervised and contrastive learning
 
 ## Future Interests (fields I would like to study)
 
-- 4D Gaussian Splatting을 활용한 동적 3차원 장면의 표현과 렌더링
-- 머신러닝과 시계열 분석에서의 인과추론
-- 확산 모델을 활용한 데이터 생성
+- Representing and rendering dynamic 3D scenes with 4D Gaussian Splatting
+- Causal inference in machine learning and time series analysis
+- Generative modeling with diffusion models
 
 ## Technical Background
 
-- **프로그래밍 언어 및 도구** · Python, PyTorch, Linux/WSL
-- **기초 전공 과목** · 확률과정, 정보이론, 선형대수학, 인공지능개론
+- **Languages and tools** · Python, PyTorch, Linux/WSL
+- **Foundational coursework** · Random Processes, Information Theory, Linear Algebra, Introduction to Artificial Intelligence
 
 ## Code, Provenance & Reproducibility
 
-이 포트폴리오에는 공개 가능한 연구 결과와 실험 내용을 정리했습니다. 비공개 데이터셋, 모델 가중치, 내부 학습 자료는 포함하지 않았습니다. 선행 연구를 활용한 경우 해당 연구와 원본 구현의 출처를 각 프로젝트에 표기했습니다.
+This portfolio summarizes experiments and findings that I can share publicly. It excludes private datasets, model weights, and internal training materials. Where a project builds on prior work, I cite the relevant research and credit the original implementations.
 
 ---
 
