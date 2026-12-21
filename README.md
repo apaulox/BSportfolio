@@ -10,11 +10,11 @@ This repository is a **research-oriented portfolio**, not a release of all exper
 
 ### 1. Binaural Audio Generation via Audio Visual Multi head Aggregation
 
-<p align="center">
-  <a href="media/av-spatial/harp-three-crops.png"><img src="media/av-spatial/harp-three-crops.png" width="32%" alt="Harp at three time points"></a>
-  <a href="media/av-spatial/instrument-examples.png"><img src="media/av-spatial/instrument-examples.png" width="32%" alt="Harp, guitar and cello heatmaps"></a>
-  <a href="media/av-spatial/channel-swap.png"><img src="media/av-spatial/channel-swap.png" width="32%" alt="Channel swaps and horizontal flips"></a>
-</p>
+[![Harp at three time points](media/av-spatial/harp-three-crops.png)](media/av-spatial/harp-three-crops.png)
+
+[![Harp, guitar and cello heatmaps](media/av-spatial/instrument-examples.png)](media/av-spatial/instrument-examples.png)
+
+[![Channel swaps and horizontal flips](media/av-spatial/channel-swap.png)](media/av-spatial/channel-swap.png)
 
 **Research focus:** Visually guided mono-to-binaural audio generation with separate complementary semantic/spatial representations.
 
