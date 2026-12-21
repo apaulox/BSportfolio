@@ -1,86 +1,45 @@
-# Audio-Visual Spatial Correspondence Learning
-**Binaural Audio Generation via Multi-Head Aggregation** · Undergraduate graduation research project
+# 시청각 대응 학습을 통한 바이노럴 오디오 생성 (BinMHA)
 
-> **Research question:** Can audio–visual contrastive objectives for **what is sounding** (semantic) and **where it is sounding** (spatial) help reconstruct binaural audio from a mono recording and corresponding video?
+한양대학교 졸업연구 · 정현우, 이중원
 
-This page is a concise public research showcase, adapted from our final graduation presentation (30 October 2026) and the project's research README. It is not a source-code release.
+같은 악기라도 화면 속 연주자의 위치에 따라 양쪽 귀에 도달하는 소리가 달라집니다. 이 연구에서는 **무엇이 소리를 내는지**와 **어디에서 소리가 나는지**를 두 개의 헤드로 나누어 학습하면, 영상과 모노 음원만으로 좌우 채널을 더 정확하게 복원할 수 있는지 실험했습니다.
 
-## Method at a glance
+[데모 듣기(YouTube)](https://youtu.be/ElzLqGOiBNk) · [원본 영상(MP4)](../media/av-spatial/binmha-demo.mp4) · 헤드폰으로 좌우 소리의 차이를 확인해 보세요.
 
-![Framework from the final graduation presentation: feature extraction, semantic and spatial contrastive learning, and binaural reconstruction](../media/av-spatial/framework-from-ppt.png)
+## 모델 구조
 
-A frozen **DINOv3 ViT-B/16** extracts video patch features. A trainable shared visual projection branches into semantic and spatial correspondence heads. Mono audio supplies semantic features; **ground-truth stereo audio is used as auxiliary supervision for the spatial head during training**. A visually conditioned U-Net predicts a complex difference spectrogram; the generated left/right channels are reconstructed from the mono sum and predicted difference. Crucially, the generation decoder does **not** take the ground-truth stereo features as input.
+![영상 특징 추출부터 두 헤드의 대조 학습과 좌우 채널 복원까지의 과정](../media/av-spatial/framework-from-ppt.png)
 
-- **Semantic head:** video ↔ mono audio; learns correspondence related to sounding objects or instrument categories.
-- **Spatial head:** video ↔ binaural cues (including interaural phase and channel magnitudes); investigates directional/instance correspondence.
-- **Reconstruction:** a spatial visual feature is pooled and projected to **784** conditioning channels, combined with the **512**-channel mono bottleneck in the decoder.
-- **Training objective:** difference-spectrogram MSE + semantic InfoNCE + spatial InfoNCE.
+DINOv3로 추출한 영상 패치를 두 종류의 오디오 특징과 각각 대조 학습했습니다.
 
-## Actual framework and training flow
+- **의미 헤드**는 영상 패치와 모노 음원을 연결해 소리를 내는 악기의 특징을 학습합니다.
+- **공간 헤드**는 영상 패치와 좌우 채널별 크기와 채널 간 위상 차이를 연결해 소리의 방향 단서를 학습합니다.
 
-The model uses a frozen DINOv3 ViT-B/16 to extract a 768-channel, 14 x 28 visual patch map. A trainable shared projection feeds separate 384-channel semantic and spatial branches.
+정답 바이노럴 음원은 학습에만 사용합니다. 추론 시에는 U-Net이 공간 헤드의 영상 특징과 모노 음원으로 좌우 채널의 차이(L−R)를 예측하고, 이를 모노 신호와 결합해 두 채널을 복원합니다.
 
-- Semantic branch: image patches are matched with mono-audio embeddings using symmetric InfoNCE.
-- Spatial branch: image patches are matched with stereo cues, including left/right magnitudes and interaural phase features, using an additional contrastive objective.
-- Reconstruction branch: the spatial visual slice is pooled to 7 x 14, projected to 8 channels, and flattened to 784 features. It joins the 512-channel mono encoder bottleneck, producing 1,296 decoder input channels. A U-Net predicts the L-R difference spectrogram, and the mono sum is used to reconstruct the two channels.
+## 주요 결과
 
-**Ground-truth binaural audio supplies training supervision, not an input to the generation decoder.** The framework above is the figure embedded in slide 30 of the 30 October 2026 presentation.
+학습에 포함된 악기 종류의 테스트 영상 104개에서, 패치별 특징을 먼저 곱한 뒤 모으는 멀티헤드 구성이 네 가지 실험 조건 중 복원 오차가 가장 낮았습니다.
 
-## Spatial correspondence and its limits
-
-The two heads show complementary tendencies. In same-category exact-clip retrieval, the spatial head reaches **56.1% versus 43.9%** for semantic: an advantage, but not a dramatic separation. This is retrieval, not direct source localization.
-
-The **14 × 7 coarse-position audit in the final presentation** uses the performer’s AI-assigned upper-body center as its reference. On 306 assessable audio–video crops, exact-cell accuracy is **30.1% for spatial versus 18.6% for semantic**. Counting the same cell and its eight neighbors raises those values to **81.7% and 59.2%**. This supports a spatial tendency, but the references are exploratory rather than independently verified sound-source locations, and the neighbor metric tolerates substantial error. Some left/right swap and image-flip cases also fail. These results do not establish precise localization or full semantic/spatial disentanglement.
-
-## Patch localization comparison
-
-![Patch localization comparison for Mono2Binaural, our model, and CCStereo on four example video frames](../media/av-spatial/heatmap-localization-comparison.png)
-
-In the slide 18 masking visualization, red patches mark the regions whose removal most increased reconstruction STFT error. Our model places the strongest patch near a sounding performer or instrument in these examples. This is a qualitative sensitivity test, not a localization accuracy measure.
-
-## Reconstruction ablation
-
-**Same recorded 104-clip seen-category evaluation** (normalization enabled; one shared seed; lower is better):
-
-| Configuration | STFT ↓ | Envelope ↓ |
+| 복원 방식 | STFT 거리 ↓ | 포락선 거리 ↓ |
 | --- | ---: | ---: |
-| **Multi-head · product → pool** | **0.817257** | **0.128432** |
-| Multi-head · pool → product | 0.830878 | 0.129352 |
-| Mono-only single-head · pool → product | 0.831159 | 0.129419 |
-| Mono-only single-head · product → pool | 0.832363 | 0.130012 |
+| 단일 헤드 · 곱셈 후 풀링 | 0.8324 | 0.1300 |
+| 단일 헤드 · 풀링 후 곱셈 | 0.8312 | 0.1294 |
+| 멀티헤드 · 풀링 후 곱셈 | 0.8309 | 0.1294 |
+| **멀티헤드 · 곱셈 후 풀링** | **0.8173** | **0.1284** |
 
-**Interpretation:** The tested multi-head/product-then-pool configuration achieved the lowest recorded reconstruction errors in this comparison. However, the single/multi comparisons also change auxiliary supervision and decoder feature routing, so the improvement **cannot be attributed to head count alone**.
+헤드 수와 함께 학습에 사용한 오디오 정보와 디코더 입력도 달라져, 성능 향상에 각 요소가 얼마나 기여했는지는 추가 실험이 필요합니다.
 
-**Split correction:** The historical file named `unseen1` actually corresponds to a **seen-category** split (832 train / 104 validation / 104 test clips). The 0.817257 value is *not* evidence of unseen-category generalization. This problem came from an initial problem we thought, but later realizing it was a trivial problem. 
+## 두 헤드는 무엇을 학습했나?
 
-## What did the two heads learn?
+| 평가 항목 | 의미 헤드 | 공간 헤드 |
+| --- | ---: | ---: |
+| 다른 영상에서 같은 종류의 악기 찾기 | **90.0%** | 15.0% |
+| 같은 종류의 악기 중 음원과 짝이 되는 영상 찾기 | 43.9% | **56.1%** |
+| 연주자 위치와 정확히 같은 격자 칸 예측 | 18.6% | **30.1%** |
 
-![Presentation slide comparing semantic and spatial head responses to mono and binaural audio](../media/av-spatial/project-presentation.png)
+의미 헤드는 악기 종류를 구분하는 데 강했고, 공간 헤드는 연주자 위치를 더 자주 맞혔습니다. 다만 위치 평가는 AI가 추정한 연주자의 상체 중심을 14×7 격자에 표시해 진행했습니다. 실제 음원 위치를 얼마나 정확히 찾는지, 두 헤드의 역할이 얼마나 분리됐는지는 추가 검증이 필요합니다.
 
-The slide shows complementary behavior under **different probes**: mono-audio instrument queries shift the semantic response toward the corresponding instrument in a multi-source scene, while binaural input produces a spatial response around a performer in a single-clip frame. The accompanying results favor semantic for other-clip instrument-category retrieval (**90.0% vs 15.0%**) and spatial for position within one neighboring 14 × 7 cell (**81.7% vs 59.2%**). Together, the visual examples and measurements support distinct tendencies, while the differing test conditions and exploratory position references limit how strongly we can interpret the separation.
+[악기별 검색 결과](../media/av-spatial/heatmap-category-retrieval.png) · [영상 패치별 복원 오차 비교](../media/av-spatial/heatmap-localization-comparison.png) · [헤드별 반응 시각화](../media/av-spatial/project-presentation.png)
 
-![Other-clip instrument-category retrieval heatmaps for the semantic and spatial heads](../media/av-spatial/heatmap-category-retrieval.png)
-
-On a frozen-checkpoint diagnostic involving **104 clips × 3 audio crops**, the semantic head was better at other-clip instrument-category retrieval (**90.0%** versus **15.0%**), while the spatial head was better at identifying the exact clip within the same category (**56.1%** versus **43.9%**). The spatial head’s exact-clip advantage is moderate, so this result alone does not show complete separation of the two representations.
-
-
-## Video demo
-
-[![BinMHA demo preview showing the performance and left- and right-ear spectrograms](../media/av-spatial/binmha-demo-preview.jpg)](../media/av-spatial/binmha-demo.mp4)
-
-**[Watch the BinMHA demo](../media/av-spatial/binmha-demo.mp4)** · **[Watch on YouTube](https://youtu.be/ElzLqGOiBNk)** · Use headphones to hear the binaural audio.
-
-
-## Limitations and Future work
-
-The semantic and spatial heads exhibit contrasting behavior, but their roles are not fully separated. The semantic head shows strong contrast between instrument categories (90.0% vs 15.0%), while the spatial head has a more modest advantage in same-category exact-clip retrieval (56.1% vs 43.9%). Because these are different tests, they do not establish precise localization or complete separation of the two heads.
-
-The localization evidence is also approximate. The heatmaps show which visual patches affect reconstruction, rather than verified sound-source positions. The 14 × 7 position audit uses AI-assigned performer centers, and its neighboring-cell score allows considerable positional error. Some left/right swap and image-flip cases fail.
-
-Future work would use verified sound-source positions and controlled ablations to test the heads more directly. We could also evaluate self-attention within each modality and cross-attention between audio and visual features as possible ways to mitigate correspondence errors, then measure whether they improve localization and binaural reconstruction.
-
-## Research provenance
-
-- Collaborative graduation project by **Hyunwoo Chung and Jungwon Lee**; contributions should be described at the project level unless individually verified.
-- Methodological foundations include [2.5D Visual Sound / FAIR-Play](https://github.com/facebookresearch/2.5D-Visual-Sound), [DenseAV](https://github.com/mhamilton723/DenseAV), [DINOv3](https://github.com/facebookresearch/dinov3), and [CCStereo](https://github.com/SonyResearch/CCStereo).
-- The framework and result images above are extracted from the **30 October 2026 graduation presentation** (slides 16, 18, 19, 30, 44, and 45). The full slide deck and private implementation are not published here. Dataset recordings and pretrained weights are not redistributed.
+**관련 연구** · [2.5D Visual Sound / FAIR-Play](https://github.com/facebookresearch/2.5D-Visual-Sound) · [DenseAV](https://github.com/mhamilton723/DenseAV) · [DINOv3](https://github.com/facebookresearch/dinov3) · [CCStereo](https://github.com/SonyResearch/CCStereo)
