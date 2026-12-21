@@ -9,6 +9,13 @@ This repository is a **research-oriented portfolio**, not a release of all exper
 ## Selected Projects
 
 ### 1. Binaural Audio Generation via Audio Visual Multi head Aggregation
+
+<p align="center">
+  <a href="media/av-spatial/harp-three-crops.png"><img src="media/av-spatial/harp-three-crops.png" width="32%" alt="Harp at three time points"></a>
+  <a href="media/av-spatial/instrument-examples.png"><img src="media/av-spatial/instrument-examples.png" width="32%" alt="Harp, guitar and cello heatmaps"></a>
+  <a href="media/av-spatial/channel-swap.png"><img src="media/av-spatial/channel-swap.png" width="32%" alt="Channel swaps and horizontal flips"></a>
+</p>
+
 **Research focus:** Visually guided mono-to-binaural audio generation with separate complementary semantic/spatial representations.
 
 - Investigated separate semantic (image–mono audio) and spatial (image–binaural cues) correspondence objectives.
@@ -17,7 +24,11 @@ This repository is a **research-oriented portfolio**, not a release of all exper
 - Studied what the learned heads encode using retrieval tasks and visual/audio interventions.
 
 **Selected evidence:** In one recorded seen-category ablation, a multi-head product-then-pool configuration yielded **0.8173 STFT distance** and **0.1284 envelope distance**. These metrics are specific to that evaluation setup; a separate category-unseen test showed a substantial generalization gap.
-Please click the under link for description
+
+**BinMHA demo** · [Listen with headphones](https://youtu.be/ElzLqGOiBNk) · [Original MP4](media/av-spatial/binmha-demo.mp4)
+
+[![Performance with synchronized left and right ear spectrograms](media/av-spatial/binmha-demo.gif)](https://youtu.be/ElzLqGOiBNk)
+
 [Project overview and limitations](projects/av-spatial-correspondence.md)
 
 ### 2. CupGraph — Four-View Cup Identification and Reach-Aware Handle Grasping
