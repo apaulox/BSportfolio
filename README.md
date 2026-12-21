@@ -68,10 +68,10 @@ This portfolio presents the questions I explored in my undergraduate research an
 
 ### 5. Other projects comprised from Undergraduate courses
 
-- **디지털 신호처리 · 근전도 기반 로봇 자동차** — 근전도 신호를 증폭하고 필터링한 뒤, LabVIEW에서 임계값과 PWM을 이용해 두 모터의 방향과 속도를 제어했습니다. 최종 트랙 주행 시연에서 수강생 중 3위를 기록했습니다.
-- **모빌리티 기술 및 산업 개론 · UWB 위치 추정** — 4인 팀으로 채널 임펄스 응답, 신호 도착 시간, 앵커 정보를 이용해 위치를 추정했습니다. 여러 신경망을 비교했으며, 소수의 예시만 사용한 실험에서 RMSE 1.0978m를 기록했습니다.
-- **선형대수학 · Eigenfaces 얼굴 인식** — 주성분 분석으로 얼굴 이미지를 저차원 공간에 표현하고 얼굴 인식에 활용했습니다.
-- **컴퓨터구조 · 파이프라인 MIPS와 해저드 검출** — Verilog로 5단계 MIPS 프로세서를 구현했습니다. 데이터 의존성과 분기·점프를 처리하기 위해 스톨, 플러시, 포워딩 로직을 설계하고 레지스터 파일의 읽기·쓰기 타이밍을 조정했습니다.
+- **Digital Signal Processing · EMG-Controlled Robot Car** — Amplified and filtered electromyography (EMG) signals, then used activation thresholds and pulse-width modulation (PWM) in LabVIEW to control the direction and speed of two motors. The car placed third in the final track demonstration.
+- **Introduction to Mobility Technology and Industry · UWB Localization** — Worked in a team of four to estimate position from channel impulse responses, time-of-arrival measurements, and anchor data. Compared several neural network models and achieved an RMSE of 1.0978 m in a few-shot experiment.
+- **Linear Algebra · Face Recognition with Eigenfaces** — Used principal component analysis (PCA) to project facial images into a lower-dimensional space for face recognition.
+- **Computer Architecture · Pipelined MIPS Processor and Hazard Detection** — Implemented a five-stage MIPS processor in Verilog. Designed stall, flush, and forwarding logic to handle data dependencies, branches, and jumps, and adjusted register file read and write timing.
 
 ## Research Interests
 
